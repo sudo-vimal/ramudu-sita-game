@@ -1,4 +1,6 @@
-const socket = io();
+const RENDER_SERVER_URL = 'https://ramudu-sita.onrender.com';
+const isLocalWeb = window.location.hostname === 'localhost' && window.location.port === '3000';
+const socket = isLocalWeb ? io() : io(RENDER_SERVER_URL, { transports: ['websocket', 'polling'] });
 
 // --- Web Audio Synthesizer (Zero external audio files needed) ---
 class SoundEngine {

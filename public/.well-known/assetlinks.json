@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.vimal.ramudusita",
+        "sha256_cert_fingerprints": ["5C:E3:95:96:52:E4:DD:80:DD:25:4F:0C:3F:79:40:6F:AB:3F:67:FA:E4:78:5C:F5:68:BF:4A:72:0F:F9:35:98"]
+      }
+    }]

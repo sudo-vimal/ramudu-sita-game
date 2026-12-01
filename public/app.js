@@ -585,3 +585,13 @@ socket.on('room:terminated', ({ reason }) => {
 socket.on('room:kicked', ({ reason }) => {
   closeLocalSessionAndGoHome(reason || 'You were removed from the lobby.');
 });
+
+
+// --- Hide Royal Wake-Up Overlay once connected ---
+function hideWakeOverlay() {
+  const overlay = document.getElementById('serverWakeOverlay');
+  if (overlay) overlay.style.display = 'none';
+}
+
+socket.on('connect', hideWakeOverlay);
+fetch('/health').then((r) => { if (r.ok) hideWakeOverlay(); }).catch(() => {});

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ramudu-sita-v1';
+const CACHE_NAME = 'ramudu-sita-v2';
 const ASSETS = ['/', '/index.html', '/style.css', '/app.js', '/manifest.json', '/icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -7,12 +7,25 @@ self.addEventListener('install', (e) => {
 });
 
 self.addEventListener('activate', (e) => {
-  e.waitUntil(self.clients.claim());
+  e.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
 });
 
 self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET' || e.request.url.includes('/socket.io/')) return;
+  if (e.request.method !== 'GET' || e.request.url.includes('/socket.io/') || e.request.url.includes('/health')) return;
+
+  // Serve cached shell instantly for page loads so Render's wake-up screen never shows
+  if (e.request.mode === 'navigate') {
+    e.respondWith(
+      caches.match('/index.html').then((cached) => cached || fetch(e.request))
+    );
+    return;
+  }
+
   e.respondWith(
-    fetch(e.request).catch(() => caches.match(e.request).then((res) => res || caches.match('/index.html')))
+    caches.match(e.request).then((cached) => cached || fetch(e.request))
   );
 });

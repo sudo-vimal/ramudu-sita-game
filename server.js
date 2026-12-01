@@ -23,7 +23,7 @@ const io = new Server(httpServer, {
 });
 
 // Serve static frontend files
-app.use(express.static(path.join(__dirname, 'public', { dotfiles: "allow" })));
+app.use(express.static(path.join(__dirname, 'public'), { dotfiles: "allow" }));
 
 // Health endpoint for free-tier wakeups
 app.get('/health', (_req, res) => {

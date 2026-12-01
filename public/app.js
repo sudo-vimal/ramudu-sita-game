@@ -1,4 +1,4 @@
-const RENDER_SERVER_URL = 'https://ramudu-sita.onrender.com';
+const RENDER_SERVER_URL = 'https://ramudu-sita-game.onrender.com';
 const isLocalWeb = window.location.hostname === 'localhost' && window.location.port === '3000';
 const socket = isLocalWeb ? io() : io(RENDER_SERVER_URL, { transports: ['websocket', 'polling'] });
 
@@ -595,5 +595,15 @@ function hideWakeOverlay() {
   if (overlay) overlay.style.display = 'none';
 }
 
+const serverBase = (typeof isLocalWeb !== 'undefined' && isLocalWeb) ? '' : RENDER_SERVER_URL;
+
 socket.on('connect', hideWakeOverlay);
-fetch('/health').then((r) => { if (r.ok) hideWakeOverlay(); }).catch(() => {});
+
+socket.on('connect_error', (err) => {
+  const sub = document.querySelector('#serverWakeOverlay p');
+  if (sub) sub.textContent = 'Waking server (' + (err.message || 'retrying') + ')...';
+});
+
+fetch(serverBase + '/health')
+  .then((r) => { if (r.ok) hideWakeOverlay(); })
+  .catch(() => {});

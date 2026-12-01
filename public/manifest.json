@@ -1,0 +1,19 @@
+{
+  "name": "Ramudu–Sita: Royal Chit Game",
+  "short_name": "Ramudu-Sita",
+  "description": "Multiplayer Telugu royal chit-guessing party game for 4 to 10 players.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0908",
+  "theme_color": "#0b0908",
+  "icons": [
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

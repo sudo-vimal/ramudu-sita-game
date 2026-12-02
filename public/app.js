@@ -235,7 +235,7 @@ $('btnCopyCode').addEventListener('click', () => {
 });
 
 $('btnCopyLink').addEventListener('click', () => {
-  const inviteUrl = `${'https://ramudu-sita.onrender.com'}/?room=${state.roomCode}`;
+  const inviteUrl = `${'https://ramudu-sita-game.onrender.com'}/?room=${state.roomCode}`;
   if (navigator.share) {
     navigator.share({ title: 'Join Ramudu–Sita Game', url: inviteUrl }).catch(() => {});
   } else {
@@ -629,11 +629,13 @@ socket.on('room:kicked', ({ reason }) => {
       const parsed = new URL(urlString);
       const roomCode = parsed.searchParams.get('room');
       if (roomCode) {
-        const code = roomCode.trim().toUpperCase();
-        const roomInput = document.getElementById('roomCodeInput') || document.querySelector('input[placeholder*="Room" i], input[id*="room" i]');
-        if (roomInput) {
-          roomInput.value = code;
-          roomInput.dispatchEvent(new Event('input', { bubbles: true }));
+        const input = document.getElementById('inputRoomCode');
+        if (input) {
+          input.value = roomCode.trim().toUpperCase().slice(0, 6);
+          document.getElementById('tabJoin')?.classList.add('active');
+          document.getElementById('tabCreate')?.classList.remove('active');
+          document.getElementById('panelJoin')?.classList.remove('hidden');
+          document.getElementById('panelCreate')?.classList.add('hidden');
         }
       }
     } catch (err) {

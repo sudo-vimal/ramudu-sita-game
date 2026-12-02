@@ -235,7 +235,7 @@ $('btnCopyCode').addEventListener('click', () => {
 });
 
 $('btnCopyLink').addEventListener('click', () => {
-  const inviteUrl = `${window.location.origin}/?room=${state.roomCode}`;
+  const inviteUrl = `${'https://ramudu-sita.onrender.com'}/?room=${state.roomCode}`;
   if (navigator.share) {
     navigator.share({ title: 'Join Ramudu–Sita Game', url: inviteUrl }).catch(() => {});
   } else {
@@ -589,21 +589,60 @@ socket.on('room:kicked', ({ reason }) => {
 });
 
 
-// --- Hide Royal Wake-Up Overlay once connected ---
-function hideWakeOverlay() {
-  const overlay = document.getElementById('serverWakeOverlay');
-  if (overlay) overlay.style.display = 'none';
-}
+// --- Non-blocking Server Connection Status Banner ---
+(function initConnectionBanner() {
+  const banner = document.createElement('div');
+  banner.id = 'connStatusBanner';
+  banner.style.cssText = 'position:fixed;top:0;left:0;right:0;background:#2a1f10;color:#d4af37;text-align:center;padding:8px 12px;font-size:0.85rem;z-index:99999;border-bottom:1px solid #d4af37;';
+  banner.textContent = 'Connecting to Royal Sabha...';
+  document.body.appendChild(banner);
 
-const serverBase = (typeof isLocalWeb !== 'undefined' && isLocalWeb) ? '' : RENDER_SERVER_URL;
+  if (typeof socket === 'undefined') {
+    banner.textContent = 'Error: Socket client failed to load.';
+    banner.style.background = '#5a1414';
+    return;
+  }
 
-socket.on('connect', hideWakeOverlay);
+  socket.on('connect', () => {
+    banner.style.display = 'none';
+  });
 
-socket.on('connect_error', (err) => {
-  const sub = document.querySelector('#serverWakeOverlay p');
-  if (sub) sub.textContent = 'Waking server (' + (err.message || 'retrying') + ')...';
-});
+  socket.on('disconnect', () => {
+    banner.style.display = 'block';
+    banner.textContent = 'Reconnecting to server...';
+  });
 
-fetch(serverBase + '/health')
-  .then((r) => { if (r.ok) hideWakeOverlay(); })
-  .catch(() => {});
+  socket.on('connect_error', (err) => {
+    banner.style.display = 'block';
+    banner.textContent = 'Waking server: ' + (err.message || 'retrying...');
+  });
+})();
+
+// --- Handle Incoming Android App Links (?room=XXXX) ---
+(function initDeepLinks() {
+  const CapApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+  if (!CapApp) return;
+
+  function handleIncomingUrl(urlString) {
+    if (!urlString) return;
+    try {
+      const parsed = new URL(urlString);
+      const roomCode = parsed.searchParams.get('room');
+      if (roomCode) {
+        const code = roomCode.trim().toUpperCase();
+        const roomInput = document.getElementById('roomCodeInput') || document.querySelector('input[placeholder*="Room" i], input[id*="room" i]');
+        if (roomInput) {
+          roomInput.value = code;
+          roomInput.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      }
+    } catch (err) {
+      console.error('Failed to parse incoming app URL:', err);
+    }
+  }
+
+  CapApp.addListener('appUrlOpen', (event) => handleIncomingUrl(event.url));
+  CapApp.getLaunchUrl().then((res) => {
+    if (res && res.url) handleIncomingUrl(res.url);
+  });
+})();

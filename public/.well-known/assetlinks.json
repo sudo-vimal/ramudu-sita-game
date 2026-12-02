@@ -3,6 +3,6 @@
       "target": {
         "namespace": "android_app",
         "package_name": "com.vimal.ramudusita",
-        "sha256_cert_fingerprints": ["5C:E3:95:96:52:E4:DD:80:DD:25:4F:0C:3F:79:40:6F:AB:3F:67:FA:E4:78:5C:F5:68:BF:4A:72:0F:F9:35:98"]
+        "sha256_cert_fingerprints": ["19:F0:03:93:49:9B:B9:CF:19:47:B1:0A:F3:41:00:F8:90:B9:10:85:A6:11:E4:57:C7:6B:7A:6C:2B:6F:72:8D","33:9A:AA:F0:84:B9:9E:9E:50:D6:8B:3C:2C:A2:22:48:D3:B3:13:33:8C:F2:4F:E3:5D:F3:3C:77:10:D7:CD:6C"]
       }
     }]

@@ -25,6 +25,10 @@ const io = new Server(httpServer, {
 // Serve static frontend files
 app.use(express.static(path.join(__dirname, 'public'), { dotfiles: "allow" }));
 
+app.get('/privacy.html', (req, res) => {
+  res.sendFile(__dirname + '/public/privacy.html');
+});
+
 // Health endpoint for free-tier wakeups
 app.get('/health', (_req, res) => {
   res.status(200).json({ status: 'ok', activeRooms: rooms.size });

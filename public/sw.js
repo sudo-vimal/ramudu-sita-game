@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ramudu-sita-v2';
+const CACHE_NAME = 'ramudu-sita-v2-v2';
 const ASSETS = ['/', '/index.html', '/style.css', '/app.js', '/manifest.json', '/icon-512.png'];
 
 self.addEventListener('install', (e) => {

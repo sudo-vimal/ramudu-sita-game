@@ -234,10 +234,31 @@ $('btnCopyCode').addEventListener('click', () => {
   showToast(`Room code ${state.roomCode} copied!`);
 });
 
-$('btnCopyLink').addEventListener('click', () => {
-  const inviteUrl = `${'https://ramudu-sita-game.onrender.com'}/?room=${state.roomCode}`;
+$('btnCopyLink').addEventListener('click', async () => {
+  const inviteUrl = `https://ramudu-sita-game.onrender.com/?room=${state.roomCode}`;
+  const CapShare = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share;
+
+  if (CapShare) {
+    try {
+      await CapShare.share({
+        title: 'Join Ramudu–Sita Game',
+        text: `Join my Ramudu–Sita game room (${state.roomCode}):`,
+        url: inviteUrl,
+        dialogTitle: 'Share Room Invite'
+      });
+      return;
+    } catch (err) {
+      // User cancelled share sheet or share failed
+      if (err && String(err).includes('cancel')) return;
+    }
+  }
+
   if (navigator.share) {
-    navigator.share({ title: 'Join Ramudu–Sita Game', url: inviteUrl }).catch(() => {});
+    navigator.share({
+      title: 'Join Ramudu–Sita Game',
+      text: `Join my Ramudu–Sita game room (${state.roomCode}):`,
+      url: inviteUrl
+    }).catch(() => {});
   } else {
     navigator.clipboard?.writeText(inviteUrl);
     showToast('Invitation link copied!');
